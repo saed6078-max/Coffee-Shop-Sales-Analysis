@@ -49,9 +49,9 @@ products_selection = st.sidebar.multiselect(
 
 current_revenue = 0
 previous_revenue = 0
-revenue_change = None
-sales_change = None
-average_change = None
+revenue_change = 0
+sales_change = 0
+average_change = 0
 if len(date_range) == 2:
     start_date, end_date = date_range
 
@@ -108,11 +108,11 @@ if len(date_range) == 2:
      average_change = None
      csv = df.to_csv(index=False).encode('utf-8')
 
-    st.sidebar.download_button(
-    label="Download Filtered Data",
-    data=csv,
-    file_name="coffee_sales_filtered.csv",
-    mime="text/csv"
+     st.sidebar.download_button(
+     label="Download Filtered Data",
+     data=csv,
+     file_name="coffee_sales_filtered.csv",
+     mime="text/csv"
 )
 
 time_analysis = (df.groupby(['Time_of_Day']).agg(Total_Revenue=('money','sum'),Sales_Frequency=('money','size')).reset_index())
